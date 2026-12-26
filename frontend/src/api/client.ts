@@ -9,7 +9,8 @@ import type {
   Message,
 } from "../types/api";
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "") || "") + "/api";
+const fallbackBase = window.location.hostname === "localhost" ? "" : "https://vercel.app";
+const API_BASE = ((import.meta.env.VITE_API_BASE_URL || fallbackBase).replace(/\/+$/, "")) + "/api";
 
 async function parseJsonOrThrow<T>(response: Response): Promise<T> {
   if (!response.ok) {
