@@ -1,0 +1,109 @@
+/* ==========================================================================
+   AIVORA Design Tokens
+   Sophisticated neutral palette with a single restrained teal accent.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+
+  /* Spacing & radii */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --sidebar-width: 272px;
+  --panel-width: 344px;
+  --topbar-height: 56px;
+  --content-max: 780px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Dark theme (default — deep neutral charcoal) */
+  --bg-canvas: #141518;
+  --bg-sidebar: #1a1c20;
+  --bg-surface: #202328;
+  --bg-surface-hover: #282c33;
+  --bg-surface-elevated: #23262c;
+  --bg-input: #1d2025;
+  --bg-user-bubble: #292d34;
+  --bg-code-header: #16181c;
+  --bg-backdrop: rgba(0, 0, 0, 0.56);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  --text-primary: #eceef2;
+  --text-secondary: #a5acb8;
+  --text-muted: #767d8a;
+  --text-inverse: #0e1013;
+
+  /* Single restrained accent (muted teal) */
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-hover: #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.11);
+  --accent-border: rgba(45, 212, 191, 0.34);
+  --accent-contrast: #0b1413;
+
+  /* Semantic status */
+  --status-success: #34d399;
+  --status-success-bg: rgba(52, 211, 153, 0.12);
+  --status-warning: #fbbf24;
+  --status-warning-bg: rgba(251, 191, 36, 0.1);
+  --status-warning-border: rgba(251, 191, 36, 0.3);
+  --status-danger: #f87171;
+  --status-danger-bg: rgba(248, 113, 113, 0.12);
+  --status-danger-border: rgba(248, 113, 113, 0.32);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="light"] {
+  --bg-canvas: #ffffff;
+  --bg-sidebar: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #eef0f4;
+  --bg-surface-elevated: #ffffff;
+  --bg-input: #f8f9fb;
+  --bg-user-bubble: #f1f3f6;
+  --bg-code-header: #ebedf2;
+  --bg-backdrop: rgba(15, 23, 42, 0.36);
+
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-default: rgba(15, 23, 42, 0.13);
+  --border-strong: rgba(15, 23, 42, 0.22);
+
+  --text-primary: #14171f;
+  --text-secondary: #4e5665;
+  --text-muted: #767f91;
+  --text-inverse: #ffffff;
+
+  --accent: #0f766e;
+  --accent-strong: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: rgba(15, 118, 110, 0.08);
+  --accent-border: rgba(15, 118, 110, 0.28);
+  --accent-contrast: #ffffff;
+
+  --status-success: #059669;
+  --status-success-bg: rgba(5, 150, 105, 0.1);
+  --status-warning: #b45309;
+  --status-warning-bg: rgba(217, 119, 6, 0.08);
+  --status-warning-border: rgba(217, 119, 6, 0.28);
+  --status-danger: #dc2626;
+  --status-danger-bg: rgba(220, 38, 38, 0.08);
+  --status-danger-border: rgba(220, 38, 38, 0.26);
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 56px rgba(15, 23, 42, 0.14);
+}
