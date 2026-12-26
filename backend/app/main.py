@@ -40,10 +40,20 @@ def create_app() -> FastAPI:
         allow_origins=settings.cors_origin_list,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type"],
+        allow_headers=["Authorization", "Content-Type", "X-Owner-Id"],
     )
 
     register_exception_handlers(app)
+
+    @app.get("/", tags=["health"])
+    async def root() -> dict[str, str]:
+        return {
+            "app": settings.app_name,
+            "tagline": "Intelligence That Understands You.",
+            "status": "ok",
+            "health": f"{settings.api_prefix.rstrip('/')}/health",
+            "docs": "/docs",
+        }
 
     prefix = settings.api_prefix.rstrip("/")
     app.include_router(health.router, prefix=prefix)

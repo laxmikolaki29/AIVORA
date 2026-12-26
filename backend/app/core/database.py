@@ -34,11 +34,14 @@ def get_engine() -> AsyncEngine:
         )
 
         if settings.resolved_database_url.startswith("sqlite"):
+            is_serverless = settings.is_serverless
+
             @event.listens_for(_engine.sync_engine, "connect")
             def _set_sqlite_pragma(dbapi_connection, _connection_record) -> None:
                 cursor = dbapi_connection.cursor()
                 cursor.execute("PRAGMA foreign_keys=ON")
-                cursor.execute("PRAGMA journal_mode=WAL")
+                if not is_serverless:
+                    cursor.execute("PRAGMA journal_mode=WAL")
                 cursor.close()
 
     return _engine

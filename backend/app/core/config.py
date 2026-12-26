@@ -1,5 +1,7 @@
 """Typed application configuration loaded strictly from backend environment variables."""
 
+import os
+import tempfile
 from functools import lru_cache
 from pathlib import Path
 
@@ -55,9 +57,15 @@ class Settings(BaseSettings):
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
 
     @property
+    def is_serverless(self) -> bool:
+        return bool(os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"))
+
+    @property
     def resolved_upload_dir(self) -> Path:
         path = Path(self.upload_dir)
         if not path.is_absolute():
+            if self.is_serverless:
+                return Path(tempfile.gettempdir()) / "aivora" / path.name
             path = (BACKEND_ROOT / path).resolve()
         return path
 
@@ -69,7 +77,10 @@ class Settings(BaseSettings):
             if raw_path != ":memory:":
                 db_path = Path(raw_path)
                 if not db_path.is_absolute():
-                    db_path = (BACKEND_ROOT / db_path).resolve()
+                    if self.is_serverless:
+                        db_path = Path(tempfile.gettempdir()) / "aivora" / db_path.name
+                    else:
+                        db_path = (BACKEND_ROOT / db_path).resolve()
                     db_path.parent.mkdir(parents=True, exist_ok=True)
                     return f"{prefix}{db_path.as_posix()}"
         return self.database_url
